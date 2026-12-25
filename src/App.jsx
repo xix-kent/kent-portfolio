@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Home from './pages/home.jsx'
 import About from './pages/about.jsx'
 import Services from './pages/services.jsx'
@@ -6,21 +6,17 @@ import Contact from './pages/contact.jsx'
 import Header from './components/nav.jsx'
 
 function App() {
-  const [currentPage, setCurrentPage] = useState("home");
-  const pages = {
-    home: <Home />,
-    about: <About />,
-    services: <Services />,
-    contact: <Contact />
-  }
-
   return (
     <div>
-      <Header setCurrentPage={setCurrentPage} />
+      <Header />
       <main>
-      {pages[currentPage]}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </main>
-    
     </div>
   );
 }

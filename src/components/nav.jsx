@@ -1,14 +1,16 @@
-function Header({setCurrentPage}) {
-    return (
-        <header>
-        <nav>
-            <button onClick={()=>setCurrentPage("home")}>Home</button>
-            <button onClick={()=>setCurrentPage("about")}>About</button>
-            <button onClick={()=>setCurrentPage("services")}>Services</button>
-            <button onClick={()=>setCurrentPage("contact")}>Contact</button>
-        </nav>
-        </header>
-    );
+import { Link } from 'react-router-dom';
+
+function Header() {
+  return (
+    <header>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/services">Services</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+    </header>
+  );
 }
 
 export default Header;
